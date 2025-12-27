@@ -1,0 +1,360 @@
+/* linear-gradient(135deg, #1e1e2f, #2a2a40) */
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+  color: #fff;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.dark {
+  background: #ffffff;
+  color: #000;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+}
+
+/* O container do meu placar*/
+
+.game-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+#placar {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 16px 24px;
+  width: 100%;
+  max-width: 320px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+#placar h2 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+}
+
+#placar .scores {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+#placar p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+#placar span {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #2bf46e;
+}
+
+
+/* Botão de Claro e Escuro*/
+#power {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Wrapper para posicionar no canto */
+.power-wrapper {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  transform: scale(0.6);
+  z-index: 1000;
+}
+
+/* Botão base */
+label.power {
+  display: block;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  position: relative;
+  border: 4px solid #636679;
+  background: radial-gradient(circle at center, #fefefe 0%, #eee 80%, #fff 100%);
+  box-shadow:
+    inset 0 -5px 10px 0 #d0d5eb,
+    inset 0 5px 10px 0 #fff,
+    0 0 0 1px #333;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+/* Base externa */
+label.power::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  top: -25px;
+  left: -25px;
+  border-radius: 20px;
+  background: linear-gradient(to bottom, #fefefe 0%, #eee 30%, #ddd 82%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  z-index: -2;
+}
+
+/* Anel */
+label.power::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  top: -15px;
+  left: -15px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #ddd 0%, #ddd 30%, #eee 82%);
+  box-shadow: 0 -2px 5px #fff, 0 2px 5px #ccc;
+  z-index: -1;
+}
+
+/* Luz indicadora */
+.light {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #d6f804 70%, #bade32 100%);
+  box-shadow:
+    inset 0 1px 1px #333,
+    inset 0 -1px 1px #333,
+    0 0 6px #bade32;
+  transition: all 0.15s ease-in-out;
+}
+
+/* Ícone central */
+.icon-off {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #d6f804;
+  box-shadow: inset 0 0 4px #999;
+  transition: all 0.15s ease-in-out;
+}
+
+.icon-off::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #eee;
+  box-shadow: 0 0 3px #999;
+}
+
+.icon-off::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 8px;
+  height: 26px;
+  background: #d6f804;
+  border-radius: 10px;
+  border-left: 3px solid #eee;
+  border-right: 3px solid #eee;
+  transition: all 0.15s ease-in-out;
+}
+
+/* ===== ESTADO DESLIGADO ===== */
+
+#power:not(:checked) + label.power {
+  filter: brightness(1.05);
+}
+
+/* ===== ESTADO LIGADO ===== */
+
+#power:checked + label.power {
+  background: radial-gradient(circle at center, #ddd 0%, #eee 80%, #efefef 100%);
+  box-shadow:
+    inset 0 -5px 10px #aaa,
+    inset 0 5px 10px #aaa,
+    0 0 0 1px #333;
+}
+
+/* Luz vermelha */
+#power:checked + label.power .light {
+  background: radial-gradient(circle, #fcc 0%, #f88 60%, #f00 100%);
+  box-shadow:
+    inset 0 1px 1px #555,
+    inset 0 -1px 1px #555,
+    0 0 6px #f55;
+}
+
+/* Ícone desligado */
+#power:checked + label.power .icon-off {
+  background: transparent;
+  box-shadow: inset 0 0 5px #777;
+}
+
+#power:checked + label.power .icon-off::after {
+  background: transparent;
+  box-shadow: 0 0 5px #777;
+}
+
+#power:checked + label.power .icon-off::before {
+  background: #ddd;
+  border-color: #dfdfdf;
+}
+
+/* ===== BOTÕES – ESTILO GAMER NEON ===== */
+
+
+/* ===== PEDRA – VERDE ===== */
+.button.pedra {
+  --color-1: #9cff57;
+  --color-2: #2bf46e;
+  --color-1-shadow: #9cff5725;
+  --color-2-shadow: #2bf46e25;
+  --color-1-shadow-focus: #9cff5780;
+  --color-2-shadow-focus: #2bf46e80;
+}
+
+/* ===== PAPEL – AZUL ===== */
+.button.papel {
+  --color-1: #6ad7ff;
+  --color-2: #3b82f6;
+  --color-1-shadow: #6ad7ff25;
+  --color-2-shadow: #3b82f625;
+  --color-1-shadow-focus: #6ad7ff80;
+  --color-2-shadow-focus: #3b82f680;
+}
+
+/* ===== TESOURA – VERMELHO ===== */
+.button.tesoura {
+  --color-1: #ff7a7a;
+  --color-2: #ef4444;
+  --color-1-shadow: #ff7a7a25;
+  --color-2-shadow: #ef444425;
+  --color-1-shadow-focus: #ff7a7a80;
+  --color-2-shadow-focus: #ef444480;
+}
+
+.button {
+  cursor: pointer;
+  padding: 0.9rem 1.6rem;
+  border-radius: 10px;
+  border: none;
+  margin: 10px;
+
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #0c1b12;
+
+  background-image: linear-gradient(
+    135deg,
+    var(--color-1) 0%,
+    var(--color-2) 100%
+  );
+
+  box-shadow:
+    -6px -6px 18px var(--color-1-shadow),
+    6px 6px 18px var(--color-2-shadow),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.3s cubic-bezier(0.6, 0.12, 0.39, 0.83),
+    filter 0.2s ease;
+}
+
+/* Hover */
+.button:hover {
+  filter: contrast(1.25) brightness(1.05);
+  transform: translateY(-2px);
+
+  box-shadow:
+    -6px -6px 30px var(--color-1-shadow-focus),
+    6px 6px 30px var(--color-2-shadow-focus),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+/* Active (clique) */
+.button:active {
+  transform: translateY(1px) scale(0.97);
+
+  box-shadow:
+    -3px -3px 12px var(--color-1-shadow),
+    3px 3px 12px var(--color-2-shadow),
+    inset 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Focus acessível */
+.button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(43, 244, 110, 0.45),
+    -6px -6px 30px var(--color-1-shadow-focus),
+    6px 6px 30px var(--color-2-shadow-focus);
+}
+
+/* Estado desabilitado (opcional) */
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+  transform: none;
+  box-shadow: none;
+}
+
+
+.resultado-game-vitoria {
+  width: 100%;
+  border-radius: 10px;
+  text-align: center;
+  padding: 15px;
+  background-color: #2bf46e;
+  font-size: 18px;
+  color: #000;
+  transition: all 0.15s ease-in-out;
+}
+
+.resultado-game-derrota {
+  width: 100%;
+  border-radius: 10px;
+  text-align: center;
+  padding: 15px;
+  background-color: #ef4444;
+  font-size: 18px;
+  color: #fff;
+  transition: all 0.15s ease-in-out;
+}
+
+.resultado-game-empate {
+  width: 100%;
+  border-radius: 10px;
+  text-align: center;
+  padding: 15px;
+  background-color: #FFFF00;
+  font-size: 18px;
+  color: #000;
+  transition: all 0.15s ease-in-out;
+}

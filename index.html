@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="CSS/style.css" />
+
+    <title>Pedra, Papel, Tesoura</title>
+  </head>
+
+  <body>
+
+    <div class="container">
+
+      <div class="game-area">
+        <h1>Pedra Papel tesoura</h1>
+        <div id="placar">
+          <h2>Placar</h2>
+          <div class="scores">
+            <p id="humano">Jogador <span id="humanoScore">0</span></p>
+            <p id="computer">Computador <span id="computerScore">0</span></p>
+          </div>
+        </div>
+
+        <div class="grade-button">
+          <button class="button pedra" id="pedra" data-value="pedra">Pedra&#9994</button>
+          <button class="button papel" id="papel">Papel&#128195</button>
+          <button class="button tesoura" id="tesoura">Tesoura&#9996</button>
+        </div>
+
+      </div>
+      <p id="demo"></p>
+    </div>
+
+    <script src="JS/index.js"></script>
+  </body>
+</html>
